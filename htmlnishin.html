@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michaelkors‑Page Website</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+            background: #ffffff; color: #000;
+            padding-top: 65px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: #e89105; box-shadow: 0 2px 4px rgba(0,0,0,0.1); z-index: 1000;
+            min-height: 65px; display: flex; align-items: center; justify-content: center;
+        }
+        nav { display: flex; justify-content: center; width: 100%;}
+        header a { color: #000; text-decoration: none; margin: 0 18px; font-weight: bold; font-size: 19px; padding: 8px 10px; border-radius: 6px;}
+        header a:hover { color: #c40b14; background: #f6f6f6;}
+        .hero {
+            height: 85vh; background-image: url('https://digital.michaelkors.com/michaels-world/about-us/desktop/ABOUT_US_1.jpg');
+            background-size: cover; background-position: center;
+            display: flex; justify-content: center; align-items: center;
+            text-align: center; padding-top: 40px;
+        }
+        .hero h1 {
+            background: rgba(227, 126, 3, 0.93);
+            padding: 24px 44px; border-radius: 12px;
+            font-size: 46px; color: #030002;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+            animation: fadeIn 2s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        section { padding: 80px 20px; max-width: 1100px; margin: auto;}
+        h2 { color: #030404; margin-bottom: 24px; font-size: 31px; }
+        /* ABOUT SECTION - COLLAPSIBLE */
+        .toggle-about:checked ~ .learn-more-btn {display:none;}
+        .about-content {
+            display: none;
+            animation: fadeIn 1.3s;
+        }
+        .toggle-about:checked ~ .about-content {
+            display: block;
+        }
+        .about-content img {
+            width: 260px; border-radius: 11px; margin-bottom: 22px; display:block; margin:auto;
+        }
+        .about-content p {
+            margin-top:18px; font-size: 18px;
+        }
+        .learn-more-btn {
+            cursor:pointer; display:inline-block; background:#e89105; color:#fff; padding:10px 22px; border-radius:7px; font-weight:bold; transition:background 0.2s; box-shadow:0 1px 4px rgba(0,0,0,.09);
+        }
+        /* PRODUCTS */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: rgb(245, 153, 5); padding: 15px; border-radius: 12px;
+            border: 1px solid #ddd; box-shadow: 0 2px 5px rgba(0,0,0,0.11);
+            display: flex; flex-direction: column; align-items: center;
+            transition: transform 0.3s;
+        }
+        .card:hover { transform: scale(1.04);}
+        .card img { width: 100%; border-radius: 10px; }
+        .card h3 { margin: 10px 0 8px; }
+        .card p { margin-bottom: 12px; }
+        .card button, button {
+            background: #000000; color: white;
+            padding: 13px 21px; border: none; border-radius: 8px;
+            cursor: pointer; font-size: 16px;
+            transition: background 0.2s;
+        }
+        .card button:hover, button:hover { background: #222;}
+        /* Cart */
+        #cartIcon { position: fixed; top: 16px; right: 20px; z-index:1050; background:#fff; border:1px solid #ddd; border-radius:50%; padding:10px; cursor:pointer;}
+        #cartIcon:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.20);}
+        #cartCount { background: #c40b14; color: #fff; border-radius:50%; padding:3px 8px; position: absolute; top:6px; right:8px; font-size:13px;}
+        .cart-modal { display:none; position:fixed; right:32px; top:56px; background:#fff; border:1px solid #ddd; border-radius:10px; width:320px; max-height:75vh; overflow:auto; box-shadow:0 2px 25px rgba(0,0,0,0.18); z-index:9999;}
+        .cart-modal.active { display:block;}
+        .cart-list { margin:0; padding:0; list-style:none;}
+        .cart-list li { padding:12px; border-bottom:1px solid #efefef;}
+        .cart-controls { display:flex; justify-content:space-between;}
+        .cart-checkout-btn { background:#0b0b0c; color:#fff; padding:8px 15px; border-radius:6px; border:none; font-size:14px; cursor:pointer;}
+        /* Form */
+        form {
+            max-width: 450px; background: #f6930a; padding: 24px; margin: auto;
+            border-radius: 12px; border: 1px solid #e98408;
+            box-shadow: 0 2px 6px rgb(236, 139, 4);
+            display: flex; flex-direction: column;
+        }
+        input, select, textarea { width: 100%; padding: 10px; margin: 10px 0 20px; border: 1px solid #ccc; border-radius: 6px;}
+        /* Thank you pop-up overlay */
+        .thank-you-message-overlay {
+            display: none;
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,0.3);
+            z-index:99999;
+            justify-content:center;
+            align-items:center;
+            animation: fadeIn 1s ease;
+        }
+        .thank-you-message-overlay.active {
+            display: flex;
+        }
+        .thank-you-message {
+            background:#ffffff;
+            text-align:center;
+            padding:48px 24px;
+            border-radius:15px;
+            box-shadow:0 4px 32px rgba(3, 3, 3, 0.911);
+            max-width:98vw;
+            max-width:400px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        .thank-you-message h2 {margin-bottom:16px;}
+        /* Footer */
+        footer { background: #0d030a; color: rgb(154, 64, 12); padding: 22px; text-align: center;}
+        footer p { margin-top: 11px;}
+        @media (max-width: 600px){
+            .hero h1 { font-size: 27px; padding: 15px 10px; }
+            section {padding: 48px 8px;}
+            .about-content img {width: 100%;}
+            .thank-you-message {padding: 28px 6px;}
+            header a {font-size:15px; margin:0 7px;}
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#products">Products</a>
+        <a href="#order">Order</a>
+        <a href="#contact">Contact Us</a>
+    </nav>
+</header>
+
+<!-- CART ICON -->
+<div id="cartIcon" title="View Cart">
+    🛒 <span id="cartCount">0</span>
+</div>
+<div id="cartModal" class="cart-modal" aria-hidden="true">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 20px;">
+        <h3>Your Cart</h3>
+        <span style="cursor:pointer;font-size:22px;" onclick="closeCartModal()" aria-label="Close cart">&times;</span>
+    </div>
+    <ul class="cart-list" id="cartList"></ul>
+    <div class="cart-controls" style="padding:10px 20px;">
+        <button class="cart-checkout-btn" onclick="cartCheckout()">Checkout</button>
+        <button class="cart-checkout-btn" onclick="emptyCart()">Empty Cart</button>
+    </div>
+</div>
+
+<!-- POPUP THANK YOU MESSAGE (re-usable) -->
+<div id="thankYouOverlay" class="thank-you-message-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="thank-you-message" id="thankYouBox">
+        <h2 id="thankYouTitle">Thank You!</h2>
+        <p id="thankYouText">Your action was successful.</p>
+    </div>
+</div>
+
+<div class="hero">
+    <h1>Welcome to Michael Kors</h1>
+</div>
+
+<!-- UPDATED COLLAPSIBLE ABOUT SECTION -->
+<section id="about" class="about">
+    <h2>About Michael Kors</h2>
+    <input type="checkbox" id="toggle-about" class="toggle-about" style="display:none;">
+    <label for="toggle-about" class="learn-more-btn">Learn More</label>
+    <div class="about-content">
+        <img src="https://digital.michaelkors.com/michaels-world/about-us/desktop/ABOUT_US_2.jpg" alt="Store Photo">
+        <p>
+      Michael Kors is a world-renowned, award-winning designer of luxury accessories and ready-to-wear. His namesake company, established in 1981, currently produces a range of products under his signature Michael Kors Collection, MICHAEL Michael Kors and Michael Kors Mens labels. These products include accessories, footwear, watches, jewelry, women’s and men’s ready-to-wear, eyewear and a full line of fragrance products.
+
+Michael Kors stores are operated, either directly or through licensing partners, in some of the most prestigious cities in the world, including New York, Los Angeles, London, Milan, Paris, Munich, Dubai, Seoul, Tokyo, Hong Kong, Shanghai and Rio de Janeiro. The company prides itself on hiring and retaining diverse talent and providing an inclusive work environment for all, while celebrating global events and cultures that reflect the diversity, experiences and perspectives of people around the world.
+        </p>
+    </div>
+</section>
+
+<section id="products">
+    <h2>Our Best Sellers</h2>
+    <div class="products-grid">
+        <div class="card">
+            <img src="https://michaelkors.scene7.com/is/image/MichaelKors/30F5SNXT0Y-0001_1?$medium$" alt="Women Bag">
+            <h3>Hamilton Moderne Small 
+                Studded Suede Satchel </h3>
+            <p>₱33,850</p>
+            <button onclick="addToCart('Hamilton Moderne Small Studded Suede Satchel', 33850)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="https://michaelkors.scene7.com/is/image/MichaelKors/40F5DWHB5L-0201_1?$medium$" alt="Shoe">
+            <h3>Dawn Leather 
+                Boot</h3>
+            <p>₱27,850</p>
+            <button onclick="addToCart('Dawn Leather Boot', 27850)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="https://michaelkors.scene7.com/is/image/MichaelKors/MF520ITFFG-0021_1?$medium$" alt="Jacket">
+            <h3>Metallic Nylon Ciré Puffer Jacket</h3>
+            <p>₱33,850</p>
+            <button onclick="addToCart('Metallic Nylon Ciré Puffer Jacket', 33850)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="https://michaelkors.scene7.com/is/image/MichaelKors/33F5GBAB6X-0201_1?$medium$" alt="Men Bag">
+            <h3>Colby Medium Logo Embossed Burnished Leather</h3>
+            <p>₱36,850</p>
+            <button onclick="addToCart('Colby Medium Logo Embossed Burnished Leather', 36850)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="https://michaelkors.scene7.com/is/image/MichaelKors/MK8281-0710_1?$large$" alt="Watch">
+            <h3>Lexington Gold-Tone Watch</h3>
+            <p>₱26,850</p>
+            <button onclick="addToCart('Lexington Gold-Tone Watch', 26850)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="https://michaelkors.scene7.com/is/image/MichaelKors/CF5209C2FQ-0001_1?$medium$" alt="Men Jacket">
+            <h3>Puffer Jacket</h3>
+            <p>₱29,850</p>
+            <button onclick="addToCart('Puffer Jacket', 29850)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="https://michaelkors.scene7.com/is/image/MichaelKors/35S4STVT3B-1587_1?$large$" alt="Tote">
+            <h3>Jet Set Large Signature Logo Shoulder Bag</h3>
+            <p>₱25,850</p>
+            <button onclick="addToCart('Jet Set Travel Large Logo Tote', 25850)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="https://michaelkors.scene7.com/is/image/MichaelKors/43R4HYFS2E-1999_1?$large$" alt="Sneakers">
+            <h3>Hayes Snake Embossed Leather Platform Sneaker</h3>
+            <p>₱16,850</p>
+            <button onclick="addToCart('Iggy Leather Slip-On Sneaker', 16850)">Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<section id="order">
+    <h2>Order Now</h2>
+    <form id="orderForm">
+        <label>Name:</label>
+        <input type="text" name="name" placeholder="Your Name" required>
+        <label>Product:</label>
+        <input type="text" name="product" placeholder="Product Name" required>
+        <label>Size:</label>
+        <input type="text" name="size" placeholder="S / M / L / XL" required>
+        <label>Quantity:</label>
+        <input type="number" name="quantity" min="1" required>
+        <button type="submit">Submit Order</button>
+    </form>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+        <label>Email:</label>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <label>Message:</label>
+        <textarea name="message" rows="4" placeholder="Write your message" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<footer>
+    <h3>Michael Kors Philippines</h3>
+    <p>Follow us on social media @Michaelkors</p>
+</footer>
+
+<script>
+let cart = [];
+
+function updateCartIcon() {
+    document.getElementById('cartCount').textContent = cart.length;
+}
+
+function addToCart(productName, price) {
+    cart.push({ name: productName, price: price });
+    updateCartIcon();
+    showCartModal();
+}
+
+function showCartModal() {
+    updateCartList();
+    const modal = document.getElementById('cartModal');
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+}
+function closeCartModal() {
+    const modal = document.getElementById('cartModal');
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+}
+document.getElementById('cartIcon').onclick = showCartModal;
+
+function updateCartList() {
+    const cartList = document.getElementById('cartList');
+    if (!cart.length) {
+        cartList.innerHTML = "<li>Your cart is empty.</li>";
+        return;
+    }
+    cartList.innerHTML = cart.map((item, idx) =>
+        `<li>
+            ${item.name} <br>
+            <b>₱${item.price.toLocaleString()}</b>
+            <button style="float:right" onclick="removeFromCart(${idx})">Remove</button>
+        </li>`).join('');
+}
+
+function removeFromCart(idx) {
+    cart.splice(idx, 1);
+    updateCartIcon();
+    updateCartList();
+}
+
+function emptyCart() {
+    cart = [];
+    updateCartIcon();
+    updateCartList();
+}
+
+// Re-usable show overlay function (title + text)
+function showThankYouOverlay(title = 'Thank You!', text = 'Your action was successful.', timeout = 4000) {
+    const overlay = document.getElementById('thankYouOverlay');
+    const titleEl = document.getElementById('thankYouTitle');
+    const textEl = document.getElementById('thankYouText');
+    titleEl.textContent = title;
+    textEl.textContent = text;
+    overlay.classList.add('active');
+    overlay.setAttribute('aria-hidden', 'false');
+
+    // Auto hide after timeout (if timeout > 0)
+    if (timeout > 0) {
+        setTimeout(() => {
+            overlay.classList.remove('active');
+            overlay.setAttribute('aria-hidden', 'true');
+        }, timeout);
+    }
+}
+
+// Checkout handler (cart)
+function cartCheckout() {
+    if (!cart.length) {
+        alert("Your cart is empty!");
+        return;
+    }
+    // Here you'd normally call your backend; for demo we clear cart and show confirmation.
+    emptyCart();
+    closeCartModal();
+    showThankYouOverlay('Thank You for Your Checkout!', 'Your purchase has been successfully processed.');
+}
+
+// Close overlay by clicking outside the message box or pressing Escape
+document.getElementById('thankYouOverlay').addEventListener('click', function(e) {
+    const box = document.getElementById('thankYouBox');
+    if (!box.contains(e.target)) {
+        this.classList.remove('active');
+        this.setAttribute('aria-hidden', 'true');
+    }
+});
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        const overlay = document.getElementById('thankYouOverlay');
+        overlay.classList.remove('active');
+        overlay.setAttribute('aria-hidden', 'true');
+    }
+});
+
+// Order form submit: validate, reset and show thank you
+document.getElementById('orderForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const form = e.target;
+    // HTML5 validation
+    if (!form.reportValidity()) return;
+
+    // Optionally gather form data (e.g., to send to server)
+    // const data = new FormData(form);
+
+    // Reset form and show overlay
+    form.reset();
+    showThankYouOverlay('Thank You for Your Order!', 'Your order has been received. We will contact you to confirm.');
+});
+
+// Contact form submit: validate, reset and show thank you for message
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const form = e.target;
+    if (!form.reportValidity()) return;
+
+    // Optionally gather form data and send to server here
+    // const data = new FormData(form);
+
+    form.reset();
+    showThankYouOverlay('Thank You for Your Message!', "We've received your message and will get back to you soon.");
+});
+
+updateCartIcon();
+</script>
+</body>
+</html>
